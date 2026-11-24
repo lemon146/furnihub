@@ -80,7 +80,6 @@ export const AuthContextProvider = ({ children }: AuthContextProviderProps) => {
     await logOut();
     localStorage.removeItem("user");
     setUser(null);
-    navigate("/login");
   };
 
   return (
