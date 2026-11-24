@@ -1,9 +1,11 @@
 import Footers from "@/components/layout/Footers";
 import MainLayout from "@/components/layout/MainLayout";
 import Nav from "@/components/layout/Nav";
+import { useAuth } from "@/context/AuthContext";
 import { useCartContext } from "@/context/CartContext";
 import { formatCurrency } from "@/utils/currency";
 import { ShoppingCart, Trash2 } from "lucide-react";
+import toast from "react-hot-toast";
 import { useNavigate } from "react-router-dom";
 import banner from "../assets/images/shop-banner.png";
 
@@ -16,6 +18,7 @@ const Cart = () => {
     removeFromCart,
   } = useCartContext();
   const navigate = useNavigate();
+  const { user } = useAuth();
   return (
     <MainLayout>
       <Nav />
@@ -184,7 +187,10 @@ const Cart = () => {
             </div>
 
             <button
-              onClick={() => navigate("/checkout")}
+              onClick={() => {
+                if (!user) toast.error("Please login to continue");
+                navigate("/checkout");
+              }}
               className="w-full border border-[#B88E2F] py-3 rounded-full font-medium hover:bg-[#B88E2F] hover:text-white transition"
             >
               Proceed to Checkout
