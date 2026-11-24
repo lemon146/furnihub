@@ -40,7 +40,6 @@ const App = () => {
         <Route path="/contact" element={<Contact />} />
         <Route path="/about" element={<About />} />
         <Route path="/product/:id" element={<Product_detail />} />
-        <Route path="/checkout" element={<Checkout />} />
         <Route path="/cart" element={<Cart />} />
         <Route path="/login" element={<Login />} />
         <Route path="/register" element={<Register />} />
@@ -49,6 +48,8 @@ const App = () => {
 
         {/* protected Routes */}
         <Route element={<ProtectedRoute />}>
+          <Route path="/checkout" element={<Checkout />} />
+
           {/* Admin Routes */}
           <Route element={<RoleRoute allowedRole={["ADMIN"]} />}>
             <Route path="/admin" element={<AdminLayout />}>
