@@ -3,11 +3,13 @@ import { useAuth } from "@/context/AuthContext";
 import { LoginInput, loginSchema } from "@/schema/auth.schema.";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useForm } from "react-hook-form";
-import { Link, Navigate } from "react-router-dom";
+import { Link, Navigate, useLocation, useNavigate } from "react-router-dom";
 
 export default function Login() {
   const { login, user } = useAuth();
-
+  const location = useLocation();
+  const navigate = useNavigate();
+  const from = location.state?.from?.pathname || "/";
   const {
     register,
     handleSubmit,
@@ -21,7 +23,8 @@ export default function Login() {
   };
 
   if (user) {
-    return <Navigate to={user.role === "ADMIN" ? "/admin" : "/"} />;
+    const fallback = user.role === "ADMIN" ? "/admin" : "/";
+    return <Navigate to={from || fallback} replace />;
   }
 
   return (
