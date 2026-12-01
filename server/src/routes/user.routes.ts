@@ -9,6 +9,13 @@ import {
   refreshAccessToken,
   registerUser,
 } from "../controllers/user.controller";
+import {
+  addUserAddress,
+  deleteUserAddress,
+  getUserAddresses,
+  setDefaultUserAddress,
+  updateUserAddress,
+} from "../controllers/userAddress.controller";
 import { isAuthenticated } from "../middlewares/auth.middleware";
 import { authorizeRoles } from "../middlewares/role.middleware";
 import { registerSchema } from "../middlewares/user.validator";
@@ -28,5 +35,20 @@ router.route("/").get(isAuthenticated, authorizeRoles("ADMIN"), getAllUsers);
 router
   .route("/:id")
   .delete(isAuthenticated, authorizeRoles("ADMIN"), deleteCustomer);
+
+// User shipping addresses
+router
+  .route("/addresses")
+  .get(isAuthenticated, getUserAddresses)
+  .post(isAuthenticated, addUserAddress);
+
+router
+  .route("/addresses/:addressId")
+  .patch(isAuthenticated, updateUserAddress)
+  .delete(isAuthenticated, deleteUserAddress);
+
+router
+  .route("/addresses/:addressId/default")
+  .patch(isAuthenticated, setDefaultUserAddress);
 
 export default router;
