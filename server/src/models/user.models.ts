@@ -1,19 +1,31 @@
 import bcrypt from "bcrypt";
 import jwt from "jsonwebtoken";
-import { Document, Schema, model } from "mongoose";
+import mongoose, { Document, Schema, model } from "mongoose";
 
 export interface IUser extends Document {
   fullName: string;
   email: string;
   password: string;
   role: "USER" | "ADMIN";
+  addresses: IAddress[];
   refreshTokens: string;
-
   isPasswordCorrect(password: string): Promise<boolean>;
   generateAccessToken(): string;
   generateRefreshToken(): string;
 }
-
+export interface IAddress {
+  _id?: mongoose.Types.ObjectId;
+  fullName: string;
+  phone: string;
+  province: string;
+  city: string;
+  area: string;
+  building: string;
+  locality: string;
+  address: string;
+  label: "HOME" | "OFFICE";
+  isDefault: boolean;
+}
 const userSchema = new Schema<IUser>(
   {
     fullName: { type: String, required: true, trim: true },
@@ -28,6 +40,52 @@ const userSchema = new Schema<IUser>(
     password: { type: String, required: true },
     role: { type: String, enum: ["USER", "ADMIN"], default: "USER" },
     refreshTokens: { type: String, default: "" },
+    addresses: [
+      {
+        id: mongoose.Types.ObjectId,
+        fullName: {
+          type: String,
+          required: true,
+        },
+        phone: {
+          type: String,
+          required: true,
+        },
+        province: {
+          type: String,
+          required: true,
+        },
+        city: {
+          type: String,
+          required: true,
+        },
+        area: {
+          type: String,
+          required: true,
+        },
+        building: {
+          type: String,
+          required: true,
+        },
+        locality: {
+          type: String,
+          required: true,
+        },
+        address: {
+          type: String,
+          required: true,
+        },
+        label: {
+          type: String,
+          enum: ["HOME", "OFFICE"],
+          required: true,
+        },
+        isDefault: {
+          type: Boolean,
+          default: false,
+        },
+      },
+    ],
   },
   { timestamps: true },
 );
