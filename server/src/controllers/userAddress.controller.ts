@@ -21,7 +21,6 @@ const getUserAddresses = asyncHandler(async (req: Request, res: Response) => {
 
 // Add a new address
 const addUserAddress = asyncHandler(async (req: Request, res: Response) => {
-  console.log("Request body: in hei", req.body);
   const {
     fullName,
     phone,
