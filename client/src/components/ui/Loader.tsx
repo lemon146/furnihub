@@ -1,21 +1,22 @@
 const Loader = () => {
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#FCF8F3]/90 backdrop-blur-md">
+    <div className="fixed inset-0 z-[9999] flex items-center justify-center bg-[#FCF8F3]/85 backdrop-blur-sm">
       <div
         role="status"
-        aria-label="Verifying access"
-        className="flex flex-col items-center gap-6"
+        aria-live="polite"
+        aria-label="Loading FURNIRO"
+        className="flex flex-col items-center gap-6 rounded-2xl px-10 py-9"
       >
         {/* Animated logo ring */}
         <div className="relative flex size-24 items-center justify-center">
           {/* Outer ring */}
-          <div className="absolute inset-0 rounded-full border-2 border-[#B88E2F]/15" />
+          <div className="absolute inset-0 rounded-full border-[3px] border-[#B88E2F]/15" />
 
           {/* Spinning gold ring */}
-          <div className="absolute inset-0 animate-spin rounded-full border-2 border-transparent border-t-[#B88E2F] border-r-[#B88E2F]/40" />
+          <div className="absolute inset-0 animate-spin rounded-full border-[3px] border-transparent border-t-[#B88E2F] border-r-[#B88E2F]/50" />
 
           {/* Inner ring */}
-          <div className="absolute inset-3 rounded-full border border-[#B88E2F]/25" />
+          <div className="absolute inset-3 rounded-full border border-[#B88E2F]/30" />
 
           {/* Furniture icon */}
           <svg
@@ -24,7 +25,7 @@ const Loader = () => {
             fill="none"
             stroke="currentColor"
             strokeWidth="1.5"
-            className="size-9 text-[#B88E2F]"
+            className="size-10 text-[#B88E2F]"
             aria-hidden="true"
           >
             <path
@@ -35,23 +36,25 @@ const Loader = () => {
           </svg>
         </div>
 
-        {/* Brand and status */}
-        <div className="space-y-2 text-center">
-          <h2 className="text-xl font-semibold tracking-[0.2em] text-[#3A3025]">
+        {/* Brand and loading message */}
+        <div className="space-y-3 text-center">
+          <h2 className="text-2xl font-bold tracking-[0.22em] text-[#3A3025]">
             FURNIRO
           </h2>
 
-          <p className="text-sm text-[#7B7062]">Preparing your workspace</p>
+          <p className="text-sm font-medium text-[#7B7062]">
+            Loading your experience...
+          </p>
         </div>
 
-        {/* Animated loading dots */}
+        {/* Loading indicator */}
         <div className="flex items-center gap-2">
-          <span className="size-1.5 animate-bounce rounded-full bg-[#B88E2F] [animation-delay:-0.3s]" />
-          <span className="size-1.5 animate-bounce rounded-full bg-[#B88E2F] [animation-delay:-0.15s]" />
-          <span className="size-1.5 animate-bounce rounded-full bg-[#B88E2F]" />
+          <span className="size-2 animate-bounce rounded-full bg-[#B88E2F] [animation-delay:-0.3s]" />
+          <span className="size-2 animate-bounce rounded-full bg-[#B88E2F] [animation-delay:-0.15s]" />
+          <span className="size-2 animate-bounce rounded-full bg-[#B88E2F]" />
         </div>
 
-        <span className="sr-only">Checking your permissions...</span>
+        <span className="sr-only">Please wait while FURNIRO loads.</span>
       </div>
     </div>
   );
