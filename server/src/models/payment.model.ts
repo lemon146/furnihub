@@ -1,14 +1,9 @@
 import { Schema, Types, model } from "mongoose";
 import { randomUUID } from "node:crypto";
 
-export type PaymentMethod = "cod" | "card" | "easypaisa" | "jazzcash";
+export type PaymentMethod = "cod" | "online";
 
-export type PaymentProvider =
-  | "none"
-  | "safepay"
-  | "jazzcash"
-  | "easypaisa"
-  | "other";
+export type PaymentProvider = "none" | "safepay";
 
 export type PaymentStatus =
   | "initiated"
@@ -71,14 +66,14 @@ const paymentSchema = new Schema<IPayment>(
 
     method: {
       type: String,
-      enum: ["cod", "card", "easypaisa", "jazzcash"],
+      enum: ["cod", "online"],
       required: true,
       immutable: true,
     },
 
     provider: {
       type: String,
-      enum: ["none", "safepay", "jazzcash", "easypaisa", "other"],
+      enum: ["none", "safepay"],
       required: true,
       default: "none",
     },
