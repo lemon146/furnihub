@@ -9,7 +9,7 @@ export type OrderStatus =
   | "delivered"
   | "cancelled";
 
-export type OrderPaymentMethod = "cod" | "card" | "easypaisa" | "jazzcash";
+export type OrderPaymentMethod = "cod" | "online";
 
 export type OrderPaymentStatus =
   | "unpaid"
@@ -145,7 +145,7 @@ const orderSchema = new Schema<IOrder>(
 
     paymentMethod: {
       type: String,
-      enum: ["cod", "card", "easypaisa", "jazzcash"],
+      enum: ["cod", "online"],
       required: true,
       immutable: true,
     },
